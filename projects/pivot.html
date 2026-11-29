@@ -15,6 +15,11 @@
   html { scroll-behavior:smooth; scroll-padding-top:110px; }
   body { margin:0; font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
     color:var(--ink); background:var(--bg); line-height:1.65; word-break:keep-all; overflow-wrap:break-word; }
+
+  /* 한국어 줄바꿈: 제목은 줄 길이 균형, 본문은 마지막 줄 외톨이 단어 방지, 복합 용어는 한 덩어리로 */
+  h1, h2, h3, h4 { text-wrap:balance; }
+  p, li, td, th, dd, figcaption, summary, .lead { text-wrap:pretty; line-break:strict; }
+  .nw { white-space:nowrap; }
   a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
   .wrap { max-width:var(--max); margin:0 auto; padding:0 20px; }
 

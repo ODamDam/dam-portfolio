@@ -20,6 +20,11 @@
   ::selection { background: #b7e4dc; color: var(--ink); }
   body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--bg);
     line-height: 1.7; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+
+  /* 한국어 줄바꿈: 제목은 줄 길이 균형, 본문은 마지막 줄 외톨이 단어 방지, 복합 용어는 한 덩어리로 */
+  h1, h2, h3, h4 { text-wrap:balance; }
+  p, li, td, th, dd, figcaption, summary, .lead { text-wrap:pretty; line-break:strict; }
+  .nw { white-space:nowrap; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
   .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
