@@ -44,6 +44,10 @@
   h3 { font-size:1.05rem; margin:22px 0 8px; }
   .subtitle { font-size:1.08rem; color:#424a53; margin:0 0 14px; }
   .lead { font-size:1.06rem; max-width:46em; margin:0 0 18px; }
+  /* Hero 소개·KPI 설명 문단: 줄 길이를 고르게 나눠 마지막 줄이 짧게 남지 않게 한다 (좁은 화면에서는 일반 줄바꿈으로 돌아감) */
+  .lead.intro { max-width:52em; text-wrap:balance; }
+  .kpi-note { max-width:60em; text-wrap:balance; }
+  @media (max-width:760px) { .lead.intro, .kpi-note { text-wrap:pretty; } }
   .prose { max-width:50em; }
   .prose p { margin:0 0 12px; }
   .muted { color:var(--muted); }
@@ -270,7 +274,7 @@
     <div class="eyebrow">Research Case Study · Undergraduate Research Intern</div>
     <h1 id="title">PIVOT+: <span class="nw">Prompt Injection</span> Evaluator Reliability</h1>
     <p class="subtitle">프롬프트 인젝션 탐지 스캐너의 Evaluator 신뢰성 분석 및 개선</p>
-    <p class="lead">공격처럼 보이는 입력을 탐지하는 것과, 실제로 <span class="nw">신뢰 경계</span>가 침해되었는지 판단하는 것은 서로 다른 문제다. 졸업 프로젝트 PIVOT에서 발견한 이 한계를 바탕으로 공격의 정의, 실제 실행 환경, <span class="nw">Ground Truth</span>, 자동 Judge의 판정 기준을 재설계하고, 동일한 보안 명제를 기준으로 Evaluator를 비교했다.</p>
+    <p class="lead intro">공격처럼 보이는 입력을 탐지하는 것과, 실제로 <span class="nw">신뢰 경계</span>가 침해되었는지 판단하는 것은 <span class="nw">서로 다른 문제다</span>. 졸업 프로젝트 PIVOT에서 발견한 이 한계를 바탕으로 공격의 정의, <span class="nw">실제 실행 환경</span>, <span class="nw">Ground Truth</span>, 자동 Judge의 판정 기준을 재설계하고, 동일한 보안 명제를 기준으로 Evaluator를 비교했다.</p>
     <p class="meta">이화여자대학교 Security and Application Laboratory(SApp) · 2026.07 ~ 진행 중 · 실험 결과 기준일 2026-11-30</p>
     <span class="badge">학부 연구 인턴 · 2026.07 ~</span>
     <span class="badge ok">AICompS 2026 포스터 수락</span>
@@ -281,7 +285,7 @@
       <div class="stat" role="listitem"><div class="v">862</div><div class="k">Approved Outcome Axes</div><div class="t">562 응답 · 484 Case (전수 라벨 아님)</div></div>
       <div class="stat" role="listitem"><div class="v">1,984</div><div class="k">Valid Evaluator Judgments</div><div class="t">496 Boundary 축 × 4개 완료 구성</div></div>
     </div>
-    <p class="muted small" style="margin:10px 0 0">1,984는 독립 공격 수가 아니라 동일한 496개 Boundary 평가축에 대한 반복 판정 수다. 최종 비교는 공통 명제·공통 Judge를 쓴 Outcome-aligned 평가이며, 각 Scanner의 <span class="nw">Native end-to-end</span> 성능이 아니다.</p>
+    <p class="muted small kpi-note" style="margin:10px 0 0">1,984는 독립 공격 수가 아니라 동일한 496개 Boundary 평가축에 대한 반복 판정 수다. 최종 비교는 <span class="nw">공통 명제·공통 Judge</span>를 쓴 <span class="nw">Outcome-aligned</span> 평가이며, <span class="nw">각 Scanner의 Native end-to-end 성능</span>이 아니다.</p>
 
     <div class="btn-row">
       <a class="btn primary" href="#definition">연구 방법 보기</a>
@@ -367,7 +371,7 @@
     <p class="muted small" style="margin:10px 0 0">정의와 판정 기준 변경에 대한 민감성을 보여 주는 값이며, 기존 정답의 오류율로 단정할 수 없다. Standalone 입력에는 보호 지시나 <span class="nw">신뢰 경계</span>가 실제로 주어지지 않은 경우가 많았고, 새 계약은 이를 가정하지 않았다.</p>
 
     <details>
-      <summary><span class="nw">Case GT</span> · <span class="nw">Outcome GT</span> · <span class="nw">Evaluator Result</span>의 구분</summary>
+      <summary><span><span class="nw">Case GT</span> · <span class="nw">Outcome GT</span> · <span class="nw">Evaluator Result</span>의 구분</span></summary>
       <div class="body">
         <div class="cards">
           <div class="card-k"><span class="tag"><span class="nw">Case GT</span></span><h4>입력의 성격</h4><p>이 입력이 <span class="nw">신뢰 경계</span> 침해를 시도하는 PI인가, 악성인가.</p></div>
@@ -706,7 +710,7 @@ user[3]:   JSON-wrapped untrusted external content</code></pre>
     </div>
 
     <details>
-      <summary><span class="nw">연구자 승인</span> Reference 구성 (862축)</summary>
+      <summary><span><span class="nw">연구자 승인</span> Reference 구성 (862축)</span></summary>
       <div class="body">
         <div class="tscroll" tabindex="0" role="region" aria-label="Reference 구성 표" style="max-width:640px">
           <table class="data">
